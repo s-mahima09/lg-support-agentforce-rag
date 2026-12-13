@@ -33,7 +33,10 @@ You only choose the names in the config file. The script creates these resources
 | #1 for Data Cloud | `DataCloudMahima` | S3 only | Third-party service | Inside the Salesforce S3 connector, permanently |
 | #2 for the installer | `mahima-test-admin` | AdministratorAccess | Command Line Interface (CLI) | On your laptop, only during setup |
 
-   ![IAM users and their permissions](../docs/screenshots/iam-users.png)
+<p align="center">
+  <img src="../docs/screenshots/iam-users.png" alt="IAM users and their permissions" width="600"><br>
+  <em>The two IAM users and their permissions</em>
+</p>
 
 Why two users: user #1's key is stored inside Salesforce, so it should only be able to read S3. If it ever leaked, the damage stays limited to your files. User #2 needs admin rights to create roles, Lambda functions and secrets, so its key never leaves your laptop. Deactivate user #2's key after setup; the pipeline keeps working because the Lambda uses its own role.
 
@@ -46,7 +49,10 @@ Why two users: user #1's key is stored inside Salesforce, so it should only be a
    **Save the Access Key ID and Secret Access Key right away**, for example by downloading the .csv. AWS shows the secret only once, and you need both to create the Amazon S3 connector in your Salesforce org (step 3). Keep them private: never paste them into code, chat or a Git repo. If you lose the secret, create a new access key and delete the old one.
 
 
-   ![S3 bucket with the docs folder](../docs/screenshots/s3-bucket.png)
+   <p align="center">
+     <img src="../docs/screenshots/s3-bucket.png" alt="S3 bucket with the docs folder" width="800"><br>
+     <em>S3 bucket with the docs folder</em>
+   </p>
 
    `AmazonS3FullAccess` lets the user read, write and delete in every bucket in the account. It's fine for a demo. For least privilege, attach this custom policy instead, so the key can only read your one bucket:
    ```json
@@ -84,7 +90,10 @@ Why two users: user #1's key is stored inside Salesforce, so it should only be a
 
    5. Click **Test Connection**, then **Save**. The status should show **Active**.
 
-   ![Amazon S3 connector in Data Cloud](../docs/screenshots/s3-connector.png)
+   <p align="center">
+     <img src="../docs/screenshots/s3-connector.png" alt="Amazon S3 connector in Data Cloud" width="800"><br>
+     <em>Amazon S3 connector in Data Cloud: connection successful</em>
+   </p>
 
 4. **Create the unstructured data lake object, data model object and search index.**
    1. In the Data Cloud app, go to **Data Lake Objects** > **New** > **From External Files** > **Amazon S3**, and choose your connector.
@@ -102,7 +111,10 @@ Why two users: user #1's key is stored inside Salesforce, so it should only be a
    | `LG_support_DMO chunk` | Created by the search index (Content) | The text cut into small pieces (one per page here) | The catalog pages |
    | `LG_support_DMO index` | Created by the search index (Vector Embedding) | Each chunk's meaning as numbers, for meaning-based search | The index at the back of the catalog |
 
-   ![Unstructured data lake object settings](../docs/screenshots/udlo.png)
+   <p align="center">
+     <img src="../docs/screenshots/udlo.png" alt="Unstructured data lake object settings" width="800"><br>
+     <em>Unstructured data lake object settings</em>
+   </p>
 
    The data model object stays empty for now. Files only appear after the Lambda is installed and a PDF is uploaded (Part C).
 
@@ -211,7 +223,10 @@ Why two users: user #1's key is stored inside Salesforce, so it should only be a
    ```
    If a step fails with "unsupported principal" or "unable to validate destination configurations", wait a minute and run it again. AWS takes a few seconds to recognize a new role or permission, and the script skips anything that already exists.
 
-   ![Installer success output](../docs/screenshots/installer.png)
+   <p align="center">
+     <img src="../docs/screenshots/installer.png" alt="Installer success output" width="800"><br>
+     <em>Installer output: all 16 steps successful</em>
+   </p>
 
 ## Part C: Test
 
@@ -219,10 +234,16 @@ Why two users: user #1's key is stored inside Salesforce, so it should only be a
 2. Wait 2 to 5 minutes.
 3. In Data Cloud, open the data model object and click **Preview**. You should see one row per PDF, with its file path and ETag.
 
-   ![DMO preview showing the ingested PDF](../docs/screenshots/dmo-preview.png)
+   <p align="center">
+     <img src="../docs/screenshots/dmo-preview.png" alt="DMO preview showing the ingested PDF" width="800"><br>
+     <em>The ingested PDF in the data model object preview</em>
+   </p>
 4. Open **Data Explorer**, pick the chunk object, and check that the PDF was split into chunks.
 
-   ![PDF chunks in Data Explorer](../docs/screenshots/chunks.png)
+   <p align="center">
+     <img src="../docs/screenshots/chunks.png" alt="PDF chunks in Data Explorer" width="800"><br>
+     <em>The PDF split into 3 chunks in Data Explorer</em>
+   </p>
 
 After setup, deactivate user #2's access key (IAM > user > Security credentials > Actions > Deactivate). The pipeline keeps working because the Lambda uses its own role.
 

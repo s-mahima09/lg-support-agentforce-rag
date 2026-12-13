@@ -96,9 +96,15 @@ The retriever is the piece that searches the PDF chunks and returns the best mat
 7. Save, then click **Activate**. Only active retrievers can be used by prompt templates and agents.
 8. Click **Test** and ask a question. The best matching chunk should have the highest score.
 
-![Retriever settings](docs/screenshots/retriever-details.png)
+<p align="center">
+  <img src="docs/screenshots/retriever-details.png" alt="Retriever settings" width="800"><br>
+  <em>Retriever settings: active, no filters, 4 returned fields, 20 results</em>
+</p>
 
-![Retriever test: the MyLG chunk ranks first for "What is a MyLG account?"](docs/screenshots/retriever.png)
+<p align="center">
+  <img src="docs/screenshots/retriever.png" alt="Retriever test" width="800"><br>
+  <em>Retriever test: for "What is a MyLG account?", the MyLG chunk ranks first (score 1.0)</em>
+</p>
 
 ### Step 2: Create the prompt template
 
@@ -129,7 +135,10 @@ The retriever is the piece that searches the PDF chunks and returns the best mat
 4. Select the retriever resource and set **Search Text** to `Input.QuestionText`, so the retriever searches with the customer's question. Set the number of results (for example `1` to send only the best chunk).
 5. Save, preview with a test question, then **Activate**.
 
-![Prompt template preview](docs/screenshots/prompt-preview.png)
+<p align="center">
+  <img src="docs/screenshots/prompt-preview.png" alt="Prompt template preview" width="800"><br>
+  <em>Prompt template preview: the question and retrieved chunk (Resolved Prompt) and the grounded answer (Generated Response)</em>
+</p>
 
 ### Step 3: Create the agent user
 
@@ -171,7 +180,6 @@ sf org login web --alias my-org --set-default
 sf project deploy start --source-dir force-app
 ```
 Before deploying: create the `LGbanner` static resource (Step 6), and in the `.agent` file change `default_agent_user` to your own agent user's username (Step 3).
-```
 
 ### Step 5: Add the agent to the Experience Cloud site
 
@@ -182,7 +190,10 @@ Before deploying: create the `LGbanner` static resource (Step 6), and in the `.a
 5. **Chat bubble:** in Experience Builder, drag the **Embedded Messaging** component onto the page, select your deployment, and **Publish** the site.
 6. Open the site in a private window and start a chat.
 
-![Agent answering on the Experience Cloud site](docs/screenshots/chat.png)
+<p align="center">
+  <img src="docs/screenshots/chat.png" alt="Agent answering on the Experience Cloud site" width="400"><br>
+  <em>The LG Service Agent answering on the Experience Cloud site</em>
+</p>
 
 ### Step 6: Banner LWC (optional)
 
@@ -199,7 +210,10 @@ Before deploying: create the `LGbanner` static resource (Step 6), and in the `.a
 | Off topic | What's the weather in Mumbai? | Agent redirects to supported topics |
 | End to end | Chat on the Experience Cloud site | LG Service Agent joins and answers |
 
-![The agent declines a question that isn't in the FAQ and offers a live agent](docs/screenshots/chat-fallback.png)
+<p align="center">
+  <img src="docs/screenshots/chat-fallback.png" alt="Fallback answer" width="400"><br>
+  <em>Fallback: the agent says it couldn't find the answer and offers a live agent instead of guessing</em>
+</p>
 
 ## 🧩 Challenges and fixes
 
