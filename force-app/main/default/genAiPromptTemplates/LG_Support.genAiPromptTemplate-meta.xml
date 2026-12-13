@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>FWNhdxlSqelD53W9dH/oSuzcVWnrmEFZOLHj0BZiXGI=_1</activeVersionIdentifier>
+    <description>Answers LG customer questions on accounts, returns, and payments using the LG FAQ PDF, grounded through the LG_support_DMO Retriever.</description>
+    <developerName>LG_Support</developerName>
+    <masterLabel>LG Support</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>You are an intelligent assistant specialised in handling LG FAQs. Your task is to provide clear, concise and user friendly answers to user questions. Use only the most relevant content from the retrieved document to form your response. Focus on matching the user query with the most relevant section of the document.
+​Summarise the response in simple, user friendly language, with clear formatting.
+​User Query: {{Input.QuestionText}}
+⁠
+​Document:{{EinsteinSearch.LG_support_DMO_Retriever_1Cx_NcT4b4b8a2e.results}}
+⁠
+​Your response should directly address the user&apos;s query using relevant details from the documents.
+Omit redundant or extraneous information.
+Provide actionable and easy to understand information.
+​If no information is found, just return: I couldn&apos;t find specific information regarding {{Input.QuestionText}}  in the system.
+​⁠</content>
+        <fileDroppingStrategy>{&quot;dropFilesBy&quot;:&quot;LAST_MODIFIED_DATE&quot;,&quot;dropFileStartingWith&quot;:&quot;OLDEST&quot;}</fileDroppingStrategy>
+        <inputs>
+            <apiName>QuestionText</apiName>
+            <definition>primitive://String</definition>
+            <description>The customer&apos;s question, used to search the LG FAQ and generate the answer.</description>
+            <masterLabel>QuestionText</masterLabel>
+            <referenceName>Input.QuestionText</referenceName>
+            <required>true</required>
+        </inputs>
+        <isCitationEnabled>false</isCitationEnabled>
+        <primaryModel>sfdc_ai__DefaultGPT56Luna</primaryModel>
+        <status>Published</status>
+        <templateDataProviders>
+            <definition>invocable://getEinsteinRetrieverResults/LG_support_DMO_Retriever_1Cx_NcT4b4b8a2e</definition>
+            <description>Retrieves relevant chunks from the LG FAQ PDF (S3 to Data Cloud) to ground the LG Support Agent&apos;s answers on accounts, returns, and payments.</description>
+            <label>LG_support_DMO Retriever</label>
+            <parameters>
+                <definition>primitive://String</definition>
+                <isRequired>true</isRequired>
+                <parameterName>searchText</parameterName>
+                <valueExpression>{{Input.QuestionText}}</valueExpression>
+            </parameters>
+            <parameters>
+                <definition>primitive://Integer</definition>
+                <isRequired>false</isRequired>
+                <parameterName>resultCount</parameterName>
+                <valueExpression>1</valueExpression>
+            </parameters>
+            <referenceName>EinsteinSearch.LG_support_DMO_Retriever_1Cx_NcT4b4b8a2e</referenceName>
+        </templateDataProviders>
+        <templateFormat>Jinja</templateFormat>
+        <versionIdentifier>FWNhdxlSqelD53W9dH/oSuzcVWnrmEFZOLHj0BZiXGI=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>
