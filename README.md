@@ -191,7 +191,7 @@ Before deploying: create the `LGbanner` static resource (Step 6), and in the `.a
 6. Open the site in a private window and start a chat.
 
 <p align="center">
-  <img src="docs/screenshots/chat.png" alt="Agent answering on the Experience Cloud site" width="400"><br>
+  <img src="docs/screenshots/chat.png" alt="Agent answering on the Experience Cloud site" width="800"><br>
   <em>The LG Service Agent answering on the Experience Cloud site</em>
 </p>
 
@@ -211,7 +211,7 @@ Before deploying: create the `LGbanner` static resource (Step 6), and in the `.a
 | End to end | Chat on the Experience Cloud site | LG Service Agent joins and answers |
 
 <p align="center">
-  <img src="docs/screenshots/chat-fallback.png" alt="Fallback answer" width="400"><br>
+  <img src="docs/screenshots/chat-fallback.png" alt="Fallback answer" width="800"><br>
   <em>Fallback: the agent says it couldn't find the answer and offers a live agent instead of guessing</em>
 </p>
 
