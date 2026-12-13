@@ -247,14 +247,20 @@ Why two users: user #1's key is stored inside Salesforce, so it should only be a
 
 After setup, deactivate user #2's access key (IAM > user > Security credentials > Actions > Deactivate). The pipeline keeps working because the Lambda uses its own role.
 
+## 🔒 Security
 
-## Never commit
+| Do this | Why |
+|---|---|
+| Deactivate IAM user #2's access key after setup (IAM > Users > Security credentials > Actions > Deactivate) | The installer only needs admin access once. The pipeline keeps working because the Lambda uses its own role. |
+| Never commit `keypair.pem`, `private.key`, `certificate.crt`, your real `input_parameters_s3.conf`, or AWS access key files | They let anyone log in to your Salesforce org or AWS account. They are already listed in `.gitignore`. |
 
-`keypair.pem`, `private.key`, `certificate.crt`, your real `input_parameters_s3.conf`, and any AWS access key files. They are listed in `.gitignore`.
+## 💰 Cost
 
-## Cost
+| Service | Cost |
+|---|---|
+| Secrets Manager | About $0.40 per secret per month |
+| Lambda and S3 | Free tier, or a few cents for a small project |
 
-Secrets Manager charges per secret per month; Lambda and S3 usage for a small project stays within the free tier or a few cents.
+---
 
-## 
-Next: create the retriever, prompt template and agent. See the [main README](../README.md#salesforce-ai-setup).
+**➡️ Next:** set up the retriever, prompt template and agent in the [main README](../README.md#salesforce-ai-setup).
