@@ -14,19 +14,10 @@ Try asking:
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    A[FAQ PDF uploaded to S3 docs/] --> B[S3 event notification]
-    B --> C[AWS Lambda]
-    C -->|JWT Bearer OAuth| D[External Client App]
-    C -->|file notification| E[Data Cloud unstructured DLO]
-    E --> F[Unstructured DMO]
-    F --> G[Search index: chunks + vectors]
-    G --> H[Retriever]
-    H --> I[Prompt template LG_Support]
-    I --> J[Agentforce Service Agent]
-    J --> K[Enhanced Chat on Experience Cloud site]
-```
+<p align="center">
+  <img src="docs/screenshots/architecture.png" alt="Architecture diagram" width="900"><br>
+  <em>How a PDF moves from S3 to the chat on the Experience Cloud site</em>
+</p>
 
 ## 🧰 Tech stack
 
