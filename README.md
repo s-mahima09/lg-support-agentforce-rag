@@ -15,8 +15,10 @@ Try asking:
 ## 🏗️ Architecture
 
 <p align="center">
-  <img src="docs/screenshots/architecture.png" alt="Architecture diagram" width="900"><br>
-  <em>How a PDF moves from S3 to the chat on the Experience Cloud site</em>
+  <a href="docs/screenshots/architecture.png">
+    <img src="docs/screenshots/architecture.png" alt="Architecture diagram" width="100%">
+  </a><br>
+  <em>How a PDF moves from S3 to the chat on the Experience Cloud site. Click to enlarge.</em>
 </p>
 
 ## 🧰 Tech stack
